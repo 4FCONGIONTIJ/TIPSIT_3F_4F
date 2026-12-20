@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<html lang="it">
+<head> 
+    <title>Ruoli e docenti</title>
+</head>
+<body>
+    <input type="text" id="nome" placeholder="Nome">
+    <select id="ruolo">
+        <option value="Docente">Docente</option>
+        <option value="Studente">Studente</option>
+    </select>
+    <button onclick="aggiungi()">Aggiungi</button>
+    <button onclick="rimuovi()">Rimuovi</button>
+    <br><br>
+    <h3>Lista:</h3>
+    <select id="lista" size="5" style="width: 300px;"></select>
+</body>
+<script>
+    function aggiungi() {
+        let nome = document.getElementById("nome").value;
+        let ruolo = document.getElementById("ruolo").value;
+        if (nome === "") return;
+        let lista = document.getElementById("lista");
+        let opzione = document.createElement("option");
+        opzione.text = nome;
+        opzione.value = nome;
+        lista.appendChild(opzione);
+        document.getElementById("nome").value = "";
+        let area = document.getElementById("areaDinamica");
+        let paragrafo = document.createElement("p");
+        paragrafo.id = "p_" + nome;
+        paragrafo.innerHTML = nome + " - " + ruolo;
+        area.appendChild(paragrafo);
+    }
+    function rimuovi() {
+        let nomeDaCancellare = document.getElementById("nome").value;
+        let lista = document.getElementById("lista");
+        let paragrafo = document.getElementById("p_" + nomeDaCancellare);
+        for (let i = 0; i < lista.options.length; i++) {
+            if (lista.options[i].value === nomeDaCancellare) {
+                lista.remove(i);
+                break;
+            }
+        }
+        if (paragrafo) {
+            paragrafo.remove();
+        }
+        document.getElementById("nome").value = "";
+    }
+</script>
+</html>
