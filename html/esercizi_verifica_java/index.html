@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Citazioni Famosi</title>
+        <style>
+            body { font-family: sans-serif; margin: 20px; }
+            .box { border: 1px solid #ccc; padding: 10px; margin-top: 10px; }   
+        </style>
+    </head>
+    <body>
+        <form id="mioForm">
+            Citazione: <input type="text" id="citazione"><br><br>
+            Autore: <input type="text" id="autore"><br><br>
+            <button type="button" onclick="aggiungi()">Aggiungi</button>
+            <button type="button" onclick="rimuovi()">Rimuovi</button>
+        </form>
+
+        <h3>Lista:</h3>
+        <select id="lista" size="5" style="width: 300px;"></select>
+
+        <h3>Descrizione:</h3>
+        <div id="areaDinamica"></div>
+
+        <h3>Elementi Rimossi:</h3>
+        <div id="areaRimossi" class="box"></div>
+    <script>
+        function aggiungi() {
+            var citazione = document.getElementById("citazione").value;
+            var autore = document.getElementById("autore").value;
+
+            if (citazione == "" || autore == "") return;
+
+            var opzione = document.createElement("option");
+            opzione.value = citazione;
+            opzione.text = citazione + " - " + autore;
+            document.getElementById("lista").appendChild(opzione);
+
+            var paragrafo = document.createElement("p");
+            paragrafo.id = "p_" + citazione;
+            paragrafo.innerHTML = "Citazione: <b>" + citazione + "</b>, Autore: <b>" + autore + "</b>";
+            document.getElementById("areaDinamica").appendChild(paragrafo);
+
+            document.getElementById("citazione").value = "";
+            document.getElementById("autore").value = "";
+        }
+
+        function rimuovi() {
+            var citazioneDaCancellare = document.getElementById("citazione").value;
+            var lista = document.getElementById("lista");
+            var paragrafo = document.getElementById("p_" + citazioneDaCancellare);
+            var areaRimossi = document.getElementById("areaRimossi");
+
+            for (var i = 0; i < lista.options.length; i++) {
+                if (lista.options[i].value == citazioneDaCancellare) {
+                    lista.remove(i);
+                    break;
+                }
+            }
+
+            if (paragrafo) {
+                areaRimossi.appendChild(paragrafo);
+                paragrafo.style.color = "red";
+                paragrafo.innerHTML += " (Rimosso)";
+                paragrafo.id = ""; 
+            }
+
+            document.getElementById("citazione").value = "";
+        }
+    </script>
+</html>
