@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Verifica TPSIT - Analizzatore IPv4</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .box { max-width: 500px; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        #risultato { margin-top: 20px; padding: 10px; background-color: #f0f4f8; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Analizzatore Indirizzi IPv4</h1>
+    
+    <form onsubmit="analizzaIP(event)">
+        <label for="ipInput">Il tuo indirizzo IP è:</label>
+        <input type="text" id="ipInput" placeholder="Es. 192.168.1.1" required>
+        <button type="submit">Analizza</button>
+    </form>
+
+    <p id="risultato">Il risultato apparirà qui...</p>
+</div>
+
+<script>
+    function analizzaIP(event) {
+        event.preventDefault();
+        let IP = document.getElementById("ipInput").value.trim();
+        let Risultato = document.getElementById("risultato");
+        let segmenti = IP.split(".");//divido l'indirizzo ip in 4 ottetti
+        if (segmenti.length !== 4) {
+            Risultato.innerHTML = "erorre: indirizzo ip deve avere 4 ottetti";
+            return;
+        }
+        for (let indice = 0; indice < 4; indice++) {
+            let numSegmento = Number(segmenti[indice]);//converto l'ottetto in numero
+            if (segmenti[indice] === "" || isNaN(numSegmento) || numSegmento < 0 || numSegmento > 255) {
+                Risultato.innerHTML = "errore: l'otetto " + segmenti[indice] + " non è valido(non è compreso tra 0 e 255)";
+                return;
+            }
+        }
+        let primoV = Number(segmenti[0]);
+        let categoriaIP = "";
+        let SubnetMask = "";
+        let totReti = "";
+        if (primoV >= 0 && primoV <= 127) {
+            categoriaIP = "A";
+            SubnetMask = "255.0.0.0";
+            totReti = "128 ";
+        } else if (primoV >= 128 && primoV <= 191) {
+            categoriaIP = "B";
+            SubnetMask = "255.255.0.0";
+            totReti = "16.384 ";
+        } else if (primoV >= 192 && primoV <= 223) {
+            categoriaIP = "C";
+            SubnetMask = "255.255.255.0";
+            totReti = "2.097.152 ";
+        } else if (primoV >= 224 && primoV <= 239) {
+            Risultato.innerHTML = "Indirizzo IP: " + IP + "<br>" + "Classe: D<br>" + "La subnet mask non è fornita";
+            return;
+        } else if (primoV >= 240 && primoV <= 255) {
+            Risultato.innerHTML = "Indirizzo IP: " + IP + "<br>" + "Classe: E<br>" + "La subnet mask non è fornita";
+            return;
+        }
+        Risultato.innerHTML = "Indirizzo IP: " + IP + "<br>" + "Classe: " + categoriaIP + "<br>" + "Subnet Mask: " + SubnetMask + "<br>" + "Numero totale di reti: " + totReti;
+    }
+</script>
+</body>
+</html>
